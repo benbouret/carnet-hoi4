@@ -417,6 +417,20 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;padding-top:16px;border
   .pager{display:none}
 }
 
+
+/* Kriegsmarine : flottes et ratios */
+.fleet{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);display:grid;gap:10px;padding-bottom:6px}
+.fleet-h{background:var(--ink);color:var(--surface);padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.fleet-h strong{font-family:var(--f-display);font-weight:400;font-size:20px}
+.fleet-h span{font-size:13.5px;opacity:.8}
+.fleet>.table-scroll{margin:0 12px;border-radius:6px}
+.fleet>p{margin:0 16px 8px}
+.ratios .card{display:flex;gap:14px;align-items:center}
+.ratios .card p{margin:0}
+.ratios .big{font-family:var(--f-display);font-size:40px;line-height:1;color:var(--signal);white-space:nowrap}
+ol.steps{gap:8px}
+ol.steps li{margin:0}
+@media (max-width:700px){.fleet>.table-scroll.stackwrap{margin:0 10px}}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -441,7 +455,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;padding-top:16px;border
 </header>
 <div class="scrim"></div>
 <div class="layout">
-<aside class="side"><nav class="toc" aria-label="Sommaire"><a class="toc-home" href="#accueil">Accueil et parcours</a><div class="toc-mod" data-mod="I"><p class="toc-mh"><span class="toc-rn">I</span><span class="toc-mt">Comprendre le jeu</span><span class="toc-mc"></span></p><ol><li><a href="#bases" data-r="bases"><span class="st" aria-hidden="true"></span><span class="tt">Premiers pas</span><span class="du">6 min</span></a></li><li><a href="#economie" data-r="economie"><span class="st" aria-hidden="true"></span><span class="tt">Économie & production</span><span class="du">7 min</span></a></li><li><a href="#armee" data-r="armee"><span class="st" aria-hidden="true"></span><span class="tt">Armée & combat</span><span class="du">8 min</span></a></li><li><a href="#aviation" data-r="aviation"><span class="st" aria-hidden="true"></span><span class="tt">Aviation</span><span class="du">6 min</span></a></li><li><a href="#marine" data-r="marine"><span class="st" aria-hidden="true"></span><span class="tt">Marine</span><span class="du">6 min</span></a></li></ol></div><div class="toc-mod" data-mod="II"><p class="toc-mh"><span class="toc-rn">II</span><span class="toc-mt">Préparer l'Allemagne</span><span class="toc-mc"></span></p><ol><li><a href="#allemagne" data-r="allemagne"><span class="st" aria-hidden="true"></span><span class="tt">Jouer l'Allemagne</span><span class="du">10 min</span></a></li><li><a href="#bataille" data-r="bataille"><span class="st" aria-hidden="true"></span><span class="tt">Ordre de bataille</span><span class="du">9 min</span></a></li><li><a href="#arsenal" data-r="arsenal"><span class="st" aria-hidden="true"></span><span class="tt">Arsenal allemand</span><span class="du">7 min</span></a></li><li><a href="#production" data-r="production"><span class="st" aria-hidden="true"></span><span class="tt">Plan de production</span><span class="du">8 min</span></a></li><li><a href="#escadres" data-r="escadres"><span class="st" aria-hidden="true"></span><span class="tt">Kriegsmarine : escadres</span><span class="du">8 min</span></a></li><li><a href="#chantiers" data-r="chantiers"><span class="st" aria-hidden="true"></span><span class="tt">Kriegsmarine : conception</span><span class="du">8 min</span></a></li></ol></div><div class="toc-mod" data-mod="III"><p class="toc-mh"><span class="toc-rn">III</span><span class="toc-mt">Mener la guerre</span><span class="toc-mc"></span></p><ol><li><a href="#tactiques" data-r="tactiques"><span class="st" aria-hidden="true"></span><span class="tt">Doctrine & manœuvres</span><span class="du">12 min</span></a></li><li><a href="#pologne" data-r="pologne"><span class="st" aria-hidden="true"></span><span class="tt">Campagne de Pologne</span><span class="du">8 min</span></a></li><li><a href="#france" data-r="france"><span class="st" aria-hidden="true"></span><span class="tt">Campagne de France</span><span class="du">9 min</span></a></li><li><a href="#urss" data-r="urss"><span class="st" aria-hidden="true"></span><span class="tt">Campagne URSS</span><span class="du">10 min</span></a></li><li><a href="#diagnostic" data-r="diagnostic"><span class="st" aria-hidden="true"></span><span class="tt">Diagnostic d'offensive</span><span class="du">5 min</span></a></li></ol></div><div class="toc-mod" data-mod="IV"><p class="toc-mh"><span class="toc-rn">IV</span><span class="toc-mt">Boîte à outils</span><span class="toc-mc"></span></p><ol><li><a href="#reflexes" data-r="reflexes"><span class="st" aria-hidden="true"></span><span class="tt">Fiches réflexes</span><span class="du">3 min</span></a></li><li><a href="#lexique" data-r="lexique"><span class="st" aria-hidden="true"></span><span class="tt">Lexique FR/EN</span><span class="du">3 min</span></a></li></ol></div><button class="toc-reset" type="button">Remettre la progression à zéro</button></nav></aside>
+<aside class="side"><nav class="toc" aria-label="Sommaire"><a class="toc-home" href="#accueil">Accueil et parcours</a><div class="toc-mod" data-mod="I"><p class="toc-mh"><span class="toc-rn">I</span><span class="toc-mt">Comprendre le jeu</span><span class="toc-mc"></span></p><ol><li><a href="#bases" data-r="bases"><span class="st" aria-hidden="true"></span><span class="tt">Premiers pas</span><span class="du">6 min</span></a></li><li><a href="#economie" data-r="economie"><span class="st" aria-hidden="true"></span><span class="tt">Économie & production</span><span class="du">7 min</span></a></li><li><a href="#armee" data-r="armee"><span class="st" aria-hidden="true"></span><span class="tt">Armée & combat</span><span class="du">8 min</span></a></li><li><a href="#aviation" data-r="aviation"><span class="st" aria-hidden="true"></span><span class="tt">Aviation</span><span class="du">6 min</span></a></li><li><a href="#marine" data-r="marine"><span class="st" aria-hidden="true"></span><span class="tt">Marine</span><span class="du">6 min</span></a></li></ol></div><div class="toc-mod" data-mod="II"><p class="toc-mh"><span class="toc-rn">II</span><span class="toc-mt">Préparer l'Allemagne</span><span class="toc-mc"></span></p><ol><li><a href="#allemagne" data-r="allemagne"><span class="st" aria-hidden="true"></span><span class="tt">Jouer l'Allemagne</span><span class="du">10 min</span></a></li><li><a href="#bataille" data-r="bataille"><span class="st" aria-hidden="true"></span><span class="tt">Ordre de bataille</span><span class="du">9 min</span></a></li><li><a href="#arsenal" data-r="arsenal"><span class="st" aria-hidden="true"></span><span class="tt">Arsenal allemand</span><span class="du">7 min</span></a></li><li><a href="#production" data-r="production"><span class="st" aria-hidden="true"></span><span class="tt">Plan de production</span><span class="du">8 min</span></a></li><li><a href="#escadres" data-r="escadres"><span class="st" aria-hidden="true"></span><span class="tt">Kriegsmarine : escadres</span><span class="du">12 min</span></a></li><li><a href="#chantiers" data-r="chantiers"><span class="st" aria-hidden="true"></span><span class="tt">Kriegsmarine : conception</span><span class="du">12 min</span></a></li></ol></div><div class="toc-mod" data-mod="III"><p class="toc-mh"><span class="toc-rn">III</span><span class="toc-mt">Mener la guerre</span><span class="toc-mc"></span></p><ol><li><a href="#tactiques" data-r="tactiques"><span class="st" aria-hidden="true"></span><span class="tt">Doctrine & manœuvres</span><span class="du">12 min</span></a></li><li><a href="#pologne" data-r="pologne"><span class="st" aria-hidden="true"></span><span class="tt">Campagne de Pologne</span><span class="du">8 min</span></a></li><li><a href="#france" data-r="france"><span class="st" aria-hidden="true"></span><span class="tt">Campagne de France</span><span class="du">9 min</span></a></li><li><a href="#urss" data-r="urss"><span class="st" aria-hidden="true"></span><span class="tt">Campagne URSS</span><span class="du">10 min</span></a></li><li><a href="#diagnostic" data-r="diagnostic"><span class="st" aria-hidden="true"></span><span class="tt">Diagnostic d'offensive</span><span class="du">5 min</span></a></li></ol></div><div class="toc-mod" data-mod="IV"><p class="toc-mh"><span class="toc-rn">IV</span><span class="toc-mt">Boîte à outils</span><span class="toc-mc"></span></p><ol><li><a href="#reflexes" data-r="reflexes"><span class="st" aria-hidden="true"></span><span class="tt">Fiches réflexes</span><span class="du">3 min</span></a></li><li><a href="#lexique" data-r="lexique"><span class="st" aria-hidden="true"></span><span class="tt">Lexique FR/EN</span><span class="du">3 min</span></a></li></ol></div><button class="toc-reset" type="button">Remettre la progression à zéro</button></nav></aside>
 <main id="main"><div class="inner">
 <section class="fiche home" id="f-accueil" data-route="accueil">
 <div class="hero">
@@ -1159,86 +1173,230 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;padding-top:16px;border
 <div class="done-row"><button class="done-btn" type="button" data-route="production"><span class="t-undone">Marquer la leçon comme terminée</span><span class="t-done">Leçon terminée ✓ <small>(annuler)</small></span></button></div>
 <nav class="pager" aria-label="Leçons voisines"></nav></section><section class="fiche" id="f-escadres" data-route="escadres" hidden><header class="lesson-head"><p class="crumb">Module II · Préparer l'Allemagne<span> · leçon 5/6</span></p>
 <h2>Kriegsmarine : escadres</h2>
-<p class="meta"><span class="chip">8 min de lecture</span><span class="chip lvl" title="Niveau intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i>intermédiaire</span><span class="chip">quiz : 2 questions</span></p></header>
+<p class="meta"><span class="chip">12 min de lecture</span><span class="chip lvl" title="Niveau intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i>intermédiaire</span><span class="chip">quiz : 2 questions</span></p></header>
 <div class="brief">
-<div class="obj"><span class="tag">À la fin, tu sauras</span><ul><li>Lire la hiérarchie théâtre, flotte, escadre</li><li>Donner la bonne mission à chaque escadre</li><li>Monter l'ordre de bataille naval allemand</li></ul></div>
+<div class="obj"><span class="tag">À la fin, tu sauras</span><ul><li>Lire la hiérarchie théâtre, flotte, escadre</li><li>Donner la bonne mission à chaque escadre</li><li>Monter l'ordre de bataille naval allemand</li><li>Régler engagement et réparation de chaque escadre</li></ul></div>
 <div class="tldr"><span class="tag">L'essentiel en 30 secondes</span><p>Une escadre, une zone, une mission. Beaucoup de petites meutes de sous‑marins, une seule force d'intervention groupée au port, et des patrouilles légères pour la renseigner.</p></div></div>
 <div class="lesson-body"><p class="intro">La leçon Marine du module I t'a donné la stratégie. Ici, on passe à l'organisation concrète dans l'écran Marine : qui va où, avec quels navires, et pour faire quoi.</p>
 <figure class="fig "><svg viewBox="0 0 640 250" role="img" aria-label="Organigramme naval : un théâtre, trois flottes, leurs escadres"><rect x="220" y="14" width="200" height="40" rx="6" class="sv-accent"/><text x="320" y="39" text-anchor="middle" class="sv-num" style="font-size:13px">THÉÂTRE NAVAL</text><path d="M320 54 v18 M110 72 h420 M110 72 v16 M320 72 v16 M530 72 v16" class="sv-muted-s" stroke-width="1.5" fill="none"/><rect x="30" y="88" width="160" height="44" rx="6" class="sv-box"/><text x="110" y="108" text-anchor="middle" class="sv-t">Flotte U‑Boote</text><text x="110" y="124" text-anchor="middle" class="sv-s">Atlantique</text><rect x="240" y="88" width="160" height="44" rx="6" class="sv-box"/><text x="320" y="108" text-anchor="middle" class="sv-t">Haute mer</text><text x="320" y="124" text-anchor="middle" class="sv-s">Mer du Nord</text><rect x="450" y="88" width="160" height="44" rx="6" class="sv-box"/><text x="530" y="108" text-anchor="middle" class="sv-t">Baltique</text><text x="530" y="124" text-anchor="middle" class="sv-s">Baltique</text><path d="M110 132 v14 M320 132 v14 M530 132 v14" class="sv-muted-s" stroke-width="1.5"/><g class="sv-s"><rect x="30" y="146" width="160" height="92" rx="6" fill="none" class="sv-line-s" stroke-dasharray="4 4"/><text x="42" y="166">Meutes 1 à 8 · raid</text><text x="42" y="186">Meutes 9‑10 · relève</text><text x="42" y="206">5 à 8 sous‑marins</text><text x="42" y="226">par escadre</text><rect x="240" y="146" width="160" height="92" rx="6" fill="none" class="sv-line-s" stroke-dasharray="4 4"/><text x="252" y="166" class="sv-t" style="font-size:12px">Force d'intervention</text><text x="252" y="186">Patrouille Nord</text><text x="252" y="206">Patrouille Skagerrak</text><text x="252" y="226">(couverture d'invasion)</text><rect x="450" y="146" width="160" height="92" rx="6" fill="none" class="sv-line-s" stroke-dasharray="4 4"/><text x="462" y="166">Escorte du fer</text><text x="462" y="186">Mouilleurs</text><text x="462" y="206">Vieille garde</text><text x="462" y="226">(entraînement)</text></g></svg><figcaption><b>L'ordre de bataille naval.</b> La flotte porte l'amiral et les zones ; l'escadre porte la mission. Toutes les escadres d'une flotte opèrent dans les zones de cette flotte.</figcaption></figure>
   <div class="grid2">
-    <div class="card"><h3>Théâtre</h3><p>Regroupe tes flottes. Sa réserve reçoit les navires neufs : pense à les en sortir.</p></div>
-    <div class="card"><h3>Flotte</h3><p>Reçoit un amiral (bonus pour toutes ses escadres) et une ou plusieurs zones maritimes.</p></div>
-    <div class="card"><h3>Escadre (task force)</h3><p>Un groupe de navires, une mission, un seul endroit à la fois. Une flotte qui couvre 4 zones a besoin d'au moins 4 escadres.</p></div>
-    <div class="card"><h3>Ratios</h3><p>Au moins 3 écrans par navire de ligne (vise 4). Un navire de ligne par porte‑avions. Les sous‑marins ne se mélangent avec rien.</p></div>
+    <div class="card"><h3>Théâtre</h3><p>Regroupe toutes tes flottes. Il contient aussi une réserve où arrivent les navires neufs : pense à les y récupérer.</p></div>
+    <div class="card"><h3>Flotte</h3><p>Reçoit un amiral (ses bonus s'appliquent à toutes ses escadres) et une ou plusieurs zones maritimes. Toutes ses escadres opèrent dans ces mêmes zones.</p></div>
+    <div class="card"><h3>Escadre (task force)</h3><p>Un groupe de navires avec une seule mission et un seul emplacement à la fois. C'est l'unité de manœuvre.</p></div>
   </div>
+  <div class="note"><span class="tag">La règle d'or</span>Une escadre ne peut être qu'à un seul endroit. Si ta flotte couvre 4 zones, il lui faut au moins 4 escadres pour toutes les tenir. Une seule grosse escadre laisse 3 zones vides.</div>
+
   <div class="block">
-    <h3>Le plan type</h3>
+    <h3>Les missions et leur usage allemand</h3>
     <div class="table-scroll"><table>
-      <thead><tr><th>Escadre</th><th>Composition</th><th>Mission</th></tr></thead>
+      <thead><tr><th>Mission</th><th>Ce qu'elle fait</th><th>Pour l'Allemagne</th></tr></thead>
       <tbody>
-        <tr><td><strong>Meutes 1 à 8</strong> (flotte U‑Boote)</td><td>5 à 8 sous‑marins chacune, 40 à 60 en tout vers 1940</td><td>Raid sur convois : Atlantique Nord, approches occidentales, golfe de Gascogne</td></tr>
-        <tr><td><strong>Meutes 9 et 10</strong></td><td>Même composition</td><td>En réparation, puis relève des meutes usées</td></tr>
-        <tr><td><strong>Force d'intervention</strong> (haute mer)</td><td>Cuirassés, croiseurs de bataille et croiseurs lourds, avec 3 à 4 fois autant d'écrans</td><td>Force d'intervention, basée à Wilhelmshaven</td></tr>
-        <tr><td><strong>Patrouilles Nord et Skagerrak</strong></td><td>2 à 3 destroyers rapides, radar dès que possible</td><td>Patrouille, sans engager</td></tr>
-        <tr><td><strong>Escorte du fer</strong> (Baltique)</td><td>3 à 6 destroyers avec grenades anti‑sous‑marines</td><td>Escorte de convois</td></tr>
-        <tr><td><strong>Mouilleurs et vieille garde</strong></td><td>Navires légers à mines ; cuirassés classe Schlesien</td><td>Pose de mines ; entraînement en paix, appui de débarquement</td></tr>
+        <tr><td><strong>Raid sur convois</strong></td><td>Chasse les convois ennemis dans les zones de la flotte.</td><td>Le cœur du jeu : sous‑marins dans l'Atlantique Nord et les approches britanniques.</td></tr>
+        <tr><td><strong>Patrouille</strong></td><td>Cherche activement l'ennemi pour le repérer.</td><td>Petites escadres de destroyers en mer du Nord : les yeux de la force d'intervention.</td></tr>
+        <tr><td><strong>Force d'intervention</strong></td><td>Attend au port sans brûler de carburant et sort pour soutenir un combat signalé par une patrouille.</td><td>Les cuirassés et croiseurs lourds, basés à Wilhelmshaven.</td></tr>
+        <tr><td><strong>Escorte de convois</strong></td><td>Protège tes propres convois dans les zones assignées.</td><td>Baltique (fer suédois), et Méditerranée si tu soutiens l'Afrique du Nord.</td></tr>
+        <tr><td><strong>Soutien de débarquement</strong></td><td>Couvre une invasion navale planifiée.</td><td>Indispensable pour envahir la Norvège ou l'Angleterre.</td></tr>
+        <tr><td><strong>Pose / déminage</strong></td><td>Mines défensives, ou nettoyage des mines ennemies.</td><td>Ceinture de mines dans la Baltique et le golfe de Heligoland.</td></tr>
+        <tr><td><strong>Entraînement</strong></td><td>Gagne de l'expérience navale, au prix de carburant et d'usure.</td><td>Vieux cuirassés et navires de réserve, en temps de paix.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mono" style="color:var(--muted)">Une force d'intervention ne soutient qu'un combat à la fois : si deux patrouilles sont accrochées en même temps, l'une se retrouve seule.</p>
+  </div>
+
+  <div class="block">
+    <h3>Composer une escadre : les ratios qui comptent</h3>
+    <p>En combat, les navires se placent sur des lignes : les écrans (destroyers, croiseurs légers) devant, les navires de ligne (cuirassés, croiseurs lourds) derrière, les porte‑avions au fond. Si les écrans manquent, torpilles et tirs passent jusqu'aux gros navires.</p>
+    <div class="grid2 ratios">
+      <div class="card"><span class="big">3 : 1</span><p>Au moins <strong>3 écrans par navire de ligne</strong>. Vise 4 : 1 pour absorber les pertes en cours de guerre.</p></div>
+      <div class="card"><span class="big">1 : 1</span><p>Chaque <strong>porte‑avions</strong> veut un navire de ligne (cuirassé ou croiseur lourd) à côté de lui pour le couvrir.</p></div>
+      <div class="card"><span class="big">0</span><p>Les <strong>sous‑marins</strong> se battent seuls : pas d'écrans, pas de mélange avec la surface.</p></div>
+    </div>
+    <p>Ne mélange pas les rôles : une escadre de raid avec un cuirassé lent, ou une force d'intervention avec des sous‑marins, perd sur les deux tableaux. La vitesse d'une escadre est celle de son navire le plus lent.</p>
+    <p class="mono" style="color:var(--muted)">Ces ratios sont les seuils classiques du jeu. Contrôle dans le panneau de l'escadre : l'indicateur d'efficacité des écrans doit être au vert. Les révisions navales ont pu bouger les valeurs exactes.</p>
+  </div>
+
+  <div class="block">
+    <h3>Plan type pour la Kriegsmarine</h3>
+    <p>Un ordre de bataille simple qui marche contre l'IA, pour une Allemagne historique qui prépare la guerre contre le Royaume‑Uni et la France. Les effectifs sont indicatifs : adapte‑les à tes chantiers.</p>
+    <div class="fleet"><div class="fleet-h"><strong>Flotte U‑Boote</strong><span>Ton meilleur amiral de sous‑marins · Atlantique Nord, approches occidentales, golfe de Gascogne</span></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Escadre</th><th>Composition</th><th>Mission</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Meutes 1 à 8</strong></td><td>5 à 8 sous‑marins chacune (40 à 60 au total vers 1940)</td><td>Raid sur convois</td></tr>
+          <tr><td><strong>Meutes 9 et 10</strong></td><td>Même composition, en rotation</td><td>Au port en réparation, puis relève</td></tr>
+        </tbody>
+      </table></div>
+      <p>Beaucoup de petites meutes valent mieux qu'une grosse : chaque convoi touché, même sans être coulé, perd en efficacité un moment. Mais ne descends pas à un sous‑marin par escadre : la gestion devient pénible et l'amiral progresse moins vite (il lui faut une vingtaine de navires sous ses ordres).</p>
+    </div>
+    <div class="fleet"><div class="fleet-h"><strong>Flotte de haute mer</strong><span>Amiral de surface · Mer du Nord, Skagerrak, mer de Norvège</span></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Escadre</th><th>Composition</th><th>Mission</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Force d'intervention</strong></td><td>Tous les cuirassés et croiseurs de bataille (Scharnhorst, puis Bismarck), les croiseurs lourds, et 3 à 4 fois autant de destroyers et croiseurs légers</td><td>Force d'intervention, à Wilhelmshaven</td></tr>
+          <tr><td><strong>Patrouille Nord</strong></td><td>2 à 3 destroyers rapides, radar dès que possible</td><td>Patrouille</td></tr>
+          <tr><td><strong>Patrouille Skagerrak</strong></td><td>2 à 3 destroyers, ou un croiseur léger + 2 destroyers</td><td>Patrouille</td></tr>
+          <tr><td><strong>Couverture d'invasion</strong></td><td>Détachée de la force d'intervention au moment voulu</td><td>Soutien de débarquement (Norvège, Angleterre)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Garde la force d'intervention groupée : coupée en deux, elle se fait détruire morceau par morceau par la Home Fleet. Les patrouilles sont faites pour repérer et décrocher, pas pour se battre.</p>
+    </div>
+    <div class="fleet"><div class="fleet-h"><strong>Flotte Baltique</strong><span>Amiral secondaire · Baltique, golfe de Botnie</span></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Escadre</th><th>Composition</th><th>Mission</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Escorte du fer</strong></td><td>3 à 6 destroyers ou torpilleurs avec grenades anti‑sous‑marines</td><td>Escorte de convois</td></tr>
+          <tr><td><strong>Mouilleurs</strong></td><td>2 à 3 navires légers équipés de mouilleurs de mines</td><td>Pose de mines</td></tr>
+          <tr><td><strong>Vieille garde</strong></td><td>Cuirassés d'avant‑guerre (classe Schlesien) et navires obsolètes</td><td>Entraînement en paix ; soutien de débarquement contre la Pologne ou l'URSS</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="note"><span class="tag">Doctrine</span>Choisis la branche tournée vers les sous‑marins et le raid commercial (historiquement « interdiction du commerce »). Depuis la refonte en doctrines principales et sous‑doctrines, les intitulés peuvent différer selon ta version.</div>
+  </div>
+
+  <div class="block">
+    <h3>Les réglages d'escadre qui changent tout</h3>
+    <p>Chaque escadre a ses propres règles d'engagement et de réparation. Les réglages par défaut conviennent mal aux sous‑marins.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Escadre</th><th>Réglage conseillé</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sous‑marins</strong></td><td>Prise de risque faible, n'engager que si l'avantage est net, retour au port dès les dégâts moyens. Un sous‑marin repéré par des destroyers est un sous‑marin mort.</td></tr>
+        <tr><td><strong>Force d'intervention</strong></td><td>Engagement normal ou agressif, réparation à dégâts moyens. Elle doit rester disponible plutôt que finir au fond.</td></tr>
+        <tr><td><strong>Patrouilles</strong></td><td>Ne pas engager, seulement observer : leur travail est le repérage.</td></tr>
+        <tr><td><strong>Escortes</strong></td><td>Engager les sous‑marins ; vérifie que les navires portent grenades et sonar.</td></tr>
+        <tr><td><strong>Toutes</strong></td><td>Réparation automatique activée, base au port le plus proche de la zone avec un chantier de réparation suffisant.</td></tr>
       </tbody>
     </table></div>
   </div>
+
   <div class="block">
-    <h3>Les réglages qui changent tout</h3>
-    <ul>
-      <li><strong>Sous‑marins</strong> : prise de risque faible, retour au port dès les dégâts moyens.</li>
-      <li><strong>Force d'intervention</strong> : engagement normal, réparation à dégâts moyens. Elle ne soutient qu'un combat à la fois.</li>
-      <li><strong>Patrouilles</strong> : observer sans engager, leur rôle est de repérer.</li>
-      <li><strong>Production</strong> : fixe une destination à chaque ligne de navires, sinon ils s'entassent dans la réserve.</li>
-    </ul>
+    <h3>Pas à pas dans le jeu</h3>
+    <ol class="steps">
+      <li><strong>Crée les flottes.</strong> Dans l'écran Marine, sélectionne des navires de la réserve et regroupe‑les en nouvelle flotte. Nomme‑la clairement (« U‑Boote », « Haute mer »).</li>
+      <li><strong>Nomme un amiral par flotte.</strong> Le spécialiste sous‑marins sur la flotte U‑Boote, le meilleur tacticien de surface sur la haute mer.</li>
+      <li><strong>Assigne les zones.</strong> Sélectionne la flotte, puis peins les zones maritimes sur la carte. Commence étroit : 3 ou 4 zones, pas tout l'Atlantique.</li>
+      <li><strong>Découpe en escadres.</strong> Utilise le bouton de séparation, ou l'équilibrage automatique comme point de départ, puis corrige à la main pour respecter les ratios.</li>
+      <li><strong>Donne une mission à chaque escadre.</strong> Raid, patrouille, force d'intervention… une par escadre.</li>
+      <li><strong>Règle engagement et réparation.</strong> Voir le tableau ci‑dessus, surtout pour les sous‑marins.</li>
+      <li><strong>Désigne la destination des navires neufs.</strong> Dans la production, chaque ligne peut envoyer ses navires vers une escadre précise : les sous‑marins rejoignent directement les meutes.</li>
+      <li><strong>Surveille et fais tourner.</strong> Suis les pertes de convois ennemis dans l'onglet Logistique et ramène au port les escadres usées pendant qu'une autre prend le relais.</li>
+    </ol>
   </div>
-  <div class="note"><span class="tag">Version du jeu</span>Les doctrines navales sont désormais organisées en doctrine principale et sous‑doctrines. Choisis la branche orientée sous‑marins et raid commercial ; les intitulés exacts peuvent varier.</div>
-  <div class="order"><span class="tag">Ordre du jour</span>Jamais une grosse escadre de sous‑marins : beaucoup de meutes moyennes. Jamais une force d'intervention coupée en deux : elle se fait détruire morceau par morceau.</div></div>
+
+  <div class="block">
+    <h3>Erreurs fréquentes</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Symptôme</th><th>Cause probable</th><th>Correction</th></tr></thead>
+      <tbody>
+        <tr><td>Les cuirassés coulent à la première bataille</td><td>Pas assez d'écrans, les torpilles passent</td><td>Remonte à 3 ou 4 écrans par navire de ligne avant de sortir</td></tr>
+        <tr><td>Les sous‑marins ne coulent rien</td><td>Trop de zones, ou zones sans trafic ennemi</td><td>Concentre‑les sur les routes vers le Royaume‑Uni ; regarde la carte des convois</td></tr>
+        <tr><td>Les meutes fondent</td><td>Engagement trop agressif, pas de retraite</td><td>Prise de risque faible, réparation précoce, rotation</td></tr>
+        <tr><td>La force d'intervention ne sort jamais</td><td>Aucune patrouille ne repère l'ennemi dans la zone</td><td>Ajoute des escadres de patrouille dans les mêmes zones</td></tr>
+        <tr><td>Le carburant s'effondre</td><td>Grosses escadres en patrouille ou en entraînement permanent</td><td>Gros navires en force d'intervention au port, entraînement en paix seulement</td></tr>
+        <tr><td>Les navires neufs restent inactifs</td><td>Ils s'empilent dans la réserve du théâtre</td><td>Fixe une destination à chaque ligne de production navale</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="note"><span class="tag">Version du jeu</span>Repères établis pour la version 1.19. Les mécaniques navales ont été retouchées plusieurs fois : en cas d'écart, l'info‑bulle du jeu fait foi.</div>
+  <div class="order"><span class="tag">Ordre du jour</span>Jamais une grosse escadre de sous‑marins : beaucoup de meutes moyennes. Jamais une force d'intervention coupée en deux : elle se fait détruire morceau par morceau.</div>
+</div>
 <div class="recap"><span class="tag">À retenir</span><ol><li>Une escadre, une zone, une mission.</li><li>Au moins 3 écrans par navire de ligne.</li><li>Les patrouilles repèrent, la force d'intervention frappe.</li></ol></div>
 <div class="quiz" data-route="escadres"><div class="quiz-h"><span class="tag">Vérifie-toi</span><span class="quiz-score"></span></div><div class="q" data-ok="2"><p class="q-t"><span class="q-n">1</span>Ta flotte U‑Boote couvre 5 zones avec une seule escadre de 40 sous‑marins. Que fais‑tu ?</p><div class="opts"><button type="button" class="opt" data-i="0"><span class="opt-l">A</span><span>Rien, 40 sous‑marins suffisent</span></button><button type="button" class="opt" data-i="1"><span class="opt-l">B</span><span>Je la découpe en 40 escadres d'un sous‑marin</span></button><button type="button" class="opt" data-i="2"><span class="opt-l">C</span><span>Je la découpe en 6 à 8 meutes de 5 à 7</span></button></div><p class="fb" hidden><span class="fb-v"></span> Une escadre n'est qu'à un endroit : il en faut au moins une par zone. Mais une escadre par sous‑marin devient ingérable.</p></div><div class="q" data-ok="1"><p class="q-t"><span class="q-n">2</span>Ta force d'intervention reste au port et ne sort jamais. Cause la plus probable ?</p><div class="opts"><button type="button" class="opt" data-i="0"><span class="opt-l">A</span><span>Elle manque de carburant</span></button><button type="button" class="opt" data-i="1"><span class="opt-l">B</span><span>Aucune patrouille ne repère l'ennemi dans ses zones</span></button><button type="button" class="opt" data-i="2"><span class="opt-l">C</span><span>Elle a trop d'écrans</span></button></div><p class="fb" hidden><span class="fb-v"></span> La force d'intervention sort pour soutenir un combat repéré. Sans escadres de patrouille dans les mêmes zones, elle n'a rien à soutenir.</p></div><div class="quiz-end" hidden></div></div>
 <div class="done-row"><button class="done-btn" type="button" data-route="escadres"><span class="t-undone">Marquer la leçon comme terminée</span><span class="t-done">Leçon terminée ✓ <small>(annuler)</small></span></button></div>
 <nav class="pager" aria-label="Leçons voisines"></nav></section><section class="fiche" id="f-chantiers" data-route="chantiers" hidden><header class="lesson-head"><p class="crumb">Module II · Préparer l'Allemagne<span> · leçon 6/6</span></p>
 <h2>Kriegsmarine : conception</h2>
-<p class="meta"><span class="chip">8 min de lecture</span><span class="chip lvl" title="Niveau intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i>intermédiaire</span><span class="chip">quiz : 2 questions</span></p></header>
+<p class="meta"><span class="chip">12 min de lecture</span><span class="chip lvl" title="Niveau intermédiaire"><i class="on"></i><i class="on"></i><i class=""></i>intermédiaire</span><span class="chip">quiz : 2 questions</span></p></header>
 <div class="brief">
-<div class="obj"><span class="tag">À la fin, tu sauras</span><ul><li>Dessiner un U‑Boot efficace à chaque époque</li><li>Choisir un destroyer selon son rôle</li><li>Moderniser plutôt que construire</li></ul></div>
+<div class="obj"><span class="tag">À la fin, tu sauras</span><ul><li>Dessiner un U‑Boot efficace à chaque époque</li><li>Choisir un destroyer selon son rôle</li><li>Moderniser plutôt que construire</li><li>Éviter les erreurs de conception courantes</li></ul></div>
 <div class="tldr"><span class="tag">L'essentiel en 30 secondes</span><p>Sous‑marin : le meilleur moteur, deux rangées des meilleurs tubes, un schnorchel dès la coque 1940. Destroyers simples, un rôle chacun. Cuirassés : terminer et moderniser, pas en lancer de nouveaux.</p></div></div>
 <div class="lesson-body"><p class="intro">Le concepteur naval (DLC Man the Guns) assemble une coque et des modules. Pour l'Allemagne, quatre plans suffisent : trois générations de sous‑marins et quelques destroyers spécialisés.</p>
 <figure class="fig "><svg viewBox="0 0 640 220" role="img" aria-label="Profil d'un sous-marin avec ses cinq emplacements de modules"><path d="M60 120 Q40 102 80 94 L540 94 Q600 96 610 110 Q600 126 540 130 L90 132 Q60 132 60 120Z" class="sv-box" stroke-width="2"/><path d="M270 94 L282 60 L360 60 L372 94Z" class="sv-box" stroke-width="2"/><rect x="318" y="30" width="5" height="30" class="sv-ink"/><path d="M58 114 L30 102 L30 136Z" class="sv-line"/><circle cx="560" cy="112" r="14" class="sv-sig"/><text x="560" y="116" text-anchor="middle" class="sv-num">1</text><circle cx="345" cy="34" r="14" class="sv-sig"/><text x="345" y="38" text-anchor="middle" class="sv-num">2</text><circle cx="110" cy="112" r="14" class="sv-sig"/><text x="110" y="116" text-anchor="middle" class="sv-num">3</text><circle cx="440" cy="112" r="14" class="sv-sig"/><text x="440" y="116" text-anchor="middle" class="sv-num">4</text><circle cx="190" cy="112" r="14" class="sv-sig"/><text x="190" y="116" text-anchor="middle" class="sv-num">5</text><text x="20" y="168" class="sv-s"><tspan class="sv-fill-sig" font-weight="700">1</tspan> Avant : tubes lance‑torpilles</text><text x="20" y="188" class="sv-s"><tspan class="sv-fill-sig" font-weight="700">2</tspan> Centre : schnorchel (coques 1940+)</text><text x="20" y="208" class="sv-s"><tspan class="sv-fill-sig" font-weight="700">3</tspan> Arrière : tubes ou mines</text><text x="350" y="168" class="sv-s"><tspan class="sv-fill-sig" font-weight="700">4</tspan> Torpilles (emplacement fixe)</text><text x="350" y="188" class="sv-s"><tspan class="sv-fill-sig" font-weight="700">5</tspan> Moteur : toujours le meilleur</text></svg><figcaption><b>Les emplacements d'un U‑Boot.</b> Profil schématique. Le schnorchel n'existe qu'à partir de la coque 1940 : c'est la vraie raison de changer de coque.</figcaption></figure>
   <div class="block">
-    <h3>Sous‑marins : trois générations</h3>
+    <h3>Les bases du concepteur naval</h3>
+    <p>Un navire, c'est une <strong>coque</strong> (légère, croiseur, lourde, porte‑avions, sous‑marin) qui porte des <strong>modules</strong>. Certains emplacements sont fixes (torpilles d'un sous‑marin, moteur), d'autres libres (avant, centre, arrière). Le concepteur demande le DLC Man the Guns ; sans lui, tu n'as que des variantes prédéfinies débloquées par la recherche.</p>
+    <div class="grid2">
+      <div class="card"><h3>Coût</h3><p>Chaque module ajoute du coût de production et des ressources. Un écran doit rester bon marché : il est fait pour encaisser et être remplacé.</p></div>
+      <div class="card"><h3>Visibilité</h3><p>Plus un navire est visible, plus vite il est repéré. Pour un sous‑marin, c'est la statistique numéro un avec l'attaque torpilles.</p></div>
+      <div class="card"><h3>Vitesse</h3><p>Une escadre avance au rythme de son navire le plus lent. Des écrans plus lents que les cuirassés qu'ils protègent ruinent l'escadre.</p></div>
+    </div>
+    <div class="note"><span class="tag">Moderniser plutôt que construire</span>Quand une nouvelle technologie de module arrive, crée une <strong>variante</strong> du modèle existant et modernise les navires au port : c'est bien plus rapide que de construire. Ne lance une nouvelle coque que lorsqu'elle apporte un emplacement de plus, comme le schnorchel.</div>
+  </div>
+
+  <div class="block">
+    <h3>Sous‑marins : trois générations et un mouilleur</h3>
+    <p>La recette tient en une ligne : le meilleur moteur et les deux meilleurs tubes lance‑torpilles disponibles. Dès que la coque le permet, ajoute le schnorchel au centre pour baisser la visibilité.</p>
     <div class="table-scroll"><table>
-      <thead><tr><th>Modèle</th><th>Coque</th><th>Modules</th></tr></thead>
+      <thead><tr><th>Modèle</th><th>Coque</th><th>Torpilles (fixe)</th><th>Centre</th><th>Arrière</th><th>Moteur</th><th>Usage</th></tr></thead>
       <tbody>
-        <tr><td><strong>Type 1936</strong></td><td>Sous‑marin 1936</td><td>Tubes II ×2, moteur II. En série dès 1936.</td></tr>
-        <tr><td><strong>Type 1940</strong></td><td>Sous‑marin 1940</td><td>Tubes III ×2, schnorchel, moteur III.</td></tr>
-        <tr><td><strong>Type 1944</strong></td><td>Sous‑marin 1944</td><td>Meilleurs tubes ×2, meilleur schnorchel ou revêtement anéchoïque (caoutchouc), meilleur moteur.</td></tr>
-        <tr><td><strong>Mouilleur</strong></td><td>1936 ou 1940</td><td>Tubes au moins cher, tubes mouilleurs de mines à l'arrière. 6 à 10 unités pour la Manche.</td></tr>
+        <tr><td><strong>Type 1936</strong> « Meute »</td><td>Sous‑marin 1936</td><td>Tubes II</td><td>—</td><td>Tubes II</td><td>Moteur II</td><td>En série dès 1936 ; le gros des meutes jusqu'en 1940, puis modernisé.</td></tr>
+        <tr><td><strong>Type 1940</strong> « Schnorchel »</td><td>Sous‑marin 1940</td><td>Tubes III</td><td>Schnorchel</td><td>Tubes III</td><td>Moteur III</td><td>Le modèle de la bataille de l'Atlantique. Le schnorchel n'existe que sur les coques 1940, 1944 et croiseur sous‑marin.</td></tr>
+        <tr><td><strong>Type 1944</strong> « Fin de guerre »</td><td>Sous‑marin 1944</td><td>Meilleurs tubes</td><td>Meilleur schnorchel ou revêtement anéchoïque</td><td>Meilleurs tubes</td><td>Meilleur moteur</td><td>À partir de 1943‑1944. Le revêtement anéchoïque consomme du caoutchouc, que l'Allemagne doit importer.</td></tr>
+        <tr><td><strong>Mouilleur de mines</strong></td><td>Sous‑marin 1936 ou 1940</td><td>Tubes les moins chers</td><td>—</td><td>Tubes mouilleurs de mines</td><td>Moteur II ou mieux</td><td>Petite série de 6 à 10 unités pour miner la Manche sans être vu, dans une escadre séparée.</td></tr>
       </tbody>
     </table></div>
-    <p>Pas de troisième rangée de tubes : les tubes augmentent la visibilité, et un sous‑marin repéré est un sous‑marin perdu.</p>
+    <p class="mono" style="color:var(--muted)">Les noms exacts des modules et leur palier dépendent de ta recherche et de ta version. Les dernières versions ont alourdi la pénalité de visibilité des tubes : pas de troisième rangée de tubes sur un sous‑marin.</p>
   </div>
+
   <div class="block">
     <h3>Destroyers : un rôle par modèle</h3>
+    <p>Ne cherche pas le destroyer qui fait tout. Trois plans simples, chacun pour une escadre précise de la leçon précédente. Tous ont une coque légère et une batterie légère dans l'emplacement fixe.</p>
     <div class="table-scroll"><table>
-      <thead><tr><th>Modèle</th><th>Modules</th><th>Escadre</th></tr></thead>
+      <thead><tr><th>Modèle</th><th>Avant</th><th>Centre</th><th>Arrière</th><th>Moteur</th><th>Escadre et rôle</th></tr></thead>
       <tbody>
-        <tr><td><strong>Écran « bouclier »</strong></td><td>Batterie légère ×2, le reste vide ou DCA, meilleur moteur</td><td>Force d'intervention : être nombreux et pas cher</td></tr>
-        <tr><td><strong>Escorteur</strong></td><td>Batterie légère, sonar, grenades anti‑sous‑marines ×2</td><td>Escorte de convois en Baltique</td></tr>
-        <tr><td><strong>Lance‑torpilles</strong></td><td>Batterie légère, torpilles ×2, radar, meilleur moteur</td><td>Patrouilles : les torpilles ignorent le blindage</td></tr>
+        <tr><td><strong>Écran « bouclier »</strong></td><td>Batterie légère</td><td>Antiaérien ou vide</td><td>Vide ou grenades</td><td>Le meilleur, pour suivre les cuirassés</td><td>Force d'intervention. Le moins de modules possible : il doit être nombreux pour tenir le ratio de 3 à 4 écrans.</td></tr>
+        <tr><td><strong>Escorteur anti‑sous‑marin</strong></td><td>Sonar</td><td>Grenades anti‑sous‑marines</td><td>Grenades anti‑sous‑marines</td><td>Moyen suffit</td><td>Escorte de convois (Baltique, Méditerranée). Contre l'IA, une poignée suffit.</td></tr>
+        <tr><td><strong>Lance‑torpilles</strong></td><td>Lance‑torpilles</td><td>Lance‑torpilles</td><td>Radar dès que possible</td><td>Le meilleur</td><td>Patrouilles et raids de surface. Les torpilles ignorent le blindage : l'arme contre les cuirassés britanniques.</td></tr>
       </tbody>
     </table></div>
   </div>
-  <div class="grid2">
-    <div class="card"><h3>Cuirassés et croiseurs</h3><p>Termine Bismarck, Tirpitz, Scharnhorst et Gneisenau, puis modernise‑les : DCA, conduite de tir, radar. Ne lance pas de nouveaux cuirassés : l'acier va à l'armée et les chantiers aux sous‑marins.</p></div>
-    <div class="card"><h3>Moderniser plutôt que construire</h3><p>Nouvelle technologie de module ? Crée une <strong>variante</strong> du modèle existant et modernise au port. Ne change de coque que pour gagner un emplacement, comme le schnorchel.</p></div>
-    <div class="card"><h3>Ordre de recherche</h3><ol><li>1936 : coque 1936, tubes II, moteur II.</li><li>1939‑1940 : coque 1940, schnorchel, tubes III, moteur III.</li><li>En parallèle : coque légère et radar.</li><li>1942‑1944 : coque 1944 et meilleurs modules.</li></ol></div>
-    <div class="card"><h3>Organisations industrielles</h3><p>Une OMI navale spécialisée sous‑marins peut baisser le coût ou la visibilité de tous tes U‑Boote. Lie‑la à tes lignes de production.</p></div>
+
+  <div class="block">
+    <h3>Croiseurs et cuirassés : moderniser plutôt que construire</h3>
+    <p>Un cuirassé coûte des mois de chantier et de l'acier dont ton armée a besoin. Termine ce que le jeu te donne en construction, modernise l'existant, et mets le reste des chantiers dans les sous‑marins.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Navire</th><th>Que faire</th><th>Modules prioritaires</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Bismarck, Tirpitz</strong></td><td>Les terminer, puis moderniser</td><td>Conduite de tir, antiaérien, radar ; garder batteries lourdes et blindage</td></tr>
+        <tr><td><strong>Scharnhorst, Gneisenau</strong></td><td>Les terminer, force d'intervention</td><td>Antiaérien et conduite de tir ; leur vitesse en fait de bons chasseurs de croiseurs</td></tr>
+        <tr><td><strong>Croiseurs lourds</strong> (Deutschland, Hipper)</td><td>Moderniser ; force d'intervention ou raid de surface</td><td>Antiaérien, radar, moteur ; ils comptent comme navires de ligne dans le ratio d'écrans</td></tr>
+        <tr><td><strong>Croiseurs légers</strong></td><td>Garder comme chefs de patrouille</td><td>Radar et batterie légère moyenne</td></tr>
+        <tr><td><strong>Vieux cuirassés</strong> (Schlesien)</td><td>Ne pas moderniser</td><td>Entraînement, appui de débarquement en Baltique</td></tr>
+        <tr><td><strong>Porte‑avions</strong> (Graf Zeppelin)</td><td>Facultatif</td><td>Seulement pour une vraie flotte de surface ; sinon, bombardiers navals basés à terre</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mono" style="color:var(--muted)">L'antiaérien n'est pas un luxe : la Royal Navy et la RAF attaqueront tes ports avec des bombardiers navals.</p>
   </div>
-  <div class="note"><span class="tag">Version du jeu</span>Sans Man the Guns, tu n'as que des variantes prédéfinies. Les noms exacts des modules dépendent de ta recherche et de ta version : l'info‑bulle du jeu fait foi.</div>
-  <div class="order"><span class="tag">Ordre du jour</span>Dès que la coque 1940 et le schnorchel sont recherchés, crée le type 1940, bascule la production dessus et modernise les anciens par vagues, sans vider l'Atlantique.</div></div>
+
+  <div class="block">
+    <h3>Ordre de recherche conseillé</h3>
+    <p>Les sous‑marins coûtent peu en recherche : quelques paliers de coque, de schnorchel et de torpilles suffisent, là où une flotte de surface en demande bien davantage.</p>
+    <div class="timeline">
+      <div class="step"><span class="date">1936</span><h3>Premières meutes</h3><p>Coque sous‑marin 1936, tubes II, moteur II. Lance la production des meutes tout de suite.</p></div>
+      <div class="step"><span class="date">1937‑1938</span><h3>Doctrine et mines</h3><p>La doctrine navale orientée raid commercial, et les mines si tu prévois de miner la Manche.</p></div>
+      <div class="step war"><span class="date">1939‑1940</span><h3>Le saut décisif</h3><p>Coque 1940, schnorchel, tubes III, moteur III. Crée le type 1940 et modernise les anciens.</p></div>
+      <div class="step"><span class="date">En parallèle</span><h3>Surface légère</h3><p>Coque légère et radar pour les patrouilles ; sonar et grenades seulement si tu en as besoin.</p></div>
+      <div class="step"><span class="date">1942‑1944</span><h3>Fin de guerre</h3><p>Coque 1944, schnorchel amélioré, meilleurs tubes et moteurs. Modernise par vagues pour ne pas vider l'Atlantique.</p></div>
+    </div>
+    <p>Regarde aussi les <strong>organisations industrielles navales</strong> : une OMI spécialisée dans les sous‑marins peut baisser le coût ou la visibilité de tous tes modèles. Lie‑la à tes lignes de production.</p>
+  </div>
+
+  <div class="block">
+    <h3>Erreurs fréquentes</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Symptôme</th><th>Cause probable</th><th>Correction</th></tr></thead>
+      <tbody>
+        <tr><td>Les sous‑marins sont repérés tout de suite</td><td>Trop de tubes, pas de schnorchel</td><td>Deux rangées de tubes maximum, schnorchel dès la coque 1940</td></tr>
+        <tr><td>Production navale très lente</td><td>Destroyers chargés de modules coûteux</td><td>Écran minimal ; gros modules réservés aux navires de ligne</td></tr>
+        <tr><td>L'escadre se traîne</td><td>Écrans ou escorteurs avec un moteur trop faible</td><td>Même vitesse que les cuirassés pour les écrans de la force d'intervention</td></tr>
+        <tr><td>Navires anciens jamais améliorés</td><td>Nouveau modèle créé au lieu d'une variante</td><td>Crée une variante du même modèle, puis modernise au port</td></tr>
+        <tr><td>Pénurie d'acier pour l'armée</td><td>Programme de cuirassés neufs</td><td>Termine l'existant, le reste en sous‑marins</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="note"><span class="tag">Version du jeu</span>Repères établis pour la version 1.19 avec Man the Guns. Sans ce DLC, tu n'as que des variantes prédéfinies. En cas d'écart, l'info‑bulle du jeu fait foi.</div>
+  <div class="order"><span class="tag">Ordre du jour</span>Dès que la coque 1940 et le schnorchel sont recherchés, crée le type 1940, bascule la production dessus et modernise les anciens par vagues, sans vider l'Atlantique.</div>
+</div>
 <div class="recap"><span class="tag">À retenir</span><ol><li>U‑Boot : meilleur moteur, deux rangées de tubes, schnorchel.</li><li>Un destroyer par rôle, le plus simple possible.</li><li>Moderniser l'existant, ne pas lancer de cuirassés neufs.</li></ol></div>
 <div class="quiz" data-route="chantiers"><div class="quiz-h"><span class="tag">Vérifie-toi</span><span class="quiz-score"></span></div><div class="q" data-ok="1"><p class="q-t"><span class="q-n">1</span>Tu as recherché le schnorchel mais ne peux pas le monter sur ton sous‑marin. Pourquoi ?</p><div class="opts"><button type="button" class="opt" data-i="0"><span class="opt-l">A</span><span>Il demande un moteur IV</span></button><button type="button" class="opt" data-i="1"><span class="opt-l">B</span><span>Ta coque est trop ancienne : il faut la coque 1940 ou plus</span></button><button type="button" class="opt" data-i="2"><span class="opt-l">C</span><span>Il faut retirer les torpilles</span></button></div><p class="fb" hidden><span class="fb-v"></span> Les coques 1936 n'ont pas d'emplacement central. Crée un nouveau modèle sur la coque 1940.</p></div><div class="q" data-ok="0"><p class="q-t"><span class="q-n">2</span>Les tubes III arrivent. Que fais‑tu de tes 40 sous‑marins de type 1936 ?</p><div class="opts"><button type="button" class="opt" data-i="0"><span class="opt-l">A</span><span>Une variante du modèle, puis modernisation par vagues au port</span></button><button type="button" class="opt" data-i="1"><span class="opt-l">B</span><span>Je les mets à la ferraille et j'en reconstruis</span></button><button type="button" class="opt" data-i="2"><span class="opt-l">C</span><span>Je les modernise tous en même temps</span></button></div><p class="fb" hidden><span class="fb-v"></span> La modernisation est bien plus rapide qu'une construction. Par vagues, pour garder des meutes en mer.</p></div><div class="quiz-end" hidden></div></div>
 <div class="done-row"><button class="done-btn" type="button" data-route="chantiers"><span class="t-undone">Marquer la leçon comme terminée</span><span class="t-done">Leçon terminée ✓ <small>(annuler)</small></span></button></div>
@@ -1636,7 +1794,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;padding-top:16px;border
   <div class="zoom-b"></div>
 </div>
 <script>
-window.HOI = {"order": ["bases", "economie", "armee", "aviation", "marine", "allemagne", "bataille", "arsenal", "production", "escadres", "chantiers", "tactiques", "pologne", "france", "urss", "diagnostic", "reflexes", "lexique"], "titles": {"bases": "Premiers pas", "economie": "Économie & production", "armee": "Armée & combat", "aviation": "Aviation", "marine": "Marine", "allemagne": "Jouer l'Allemagne", "bataille": "Ordre de bataille", "arsenal": "Arsenal allemand", "production": "Plan de production", "escadres": "Kriegsmarine : escadres", "chantiers": "Kriegsmarine : conception", "tactiques": "Doctrine & manœuvres", "pologne": "Campagne de Pologne", "france": "Campagne de France", "urss": "Campagne URSS", "diagnostic": "Diagnostic d'offensive", "reflexes": "Fiches réflexes", "lexique": "Lexique FR/EN"}, "modules": [{"n": "I", "t": "Comprendre le jeu", "d": "Les mécanismes de base, un par un.", "r": ["bases", "economie", "armee", "aviation", "marine"]}, {"n": "II", "t": "Préparer l'Allemagne", "d": "1936‑1939 : économie, armée, production, marine.", "r": ["allemagne", "bataille", "arsenal", "production", "escadres", "chantiers"]}, {"n": "III", "t": "Mener la guerre", "d": "Doctrine, manœuvres et campagnes.", "r": ["tactiques", "pologne", "france", "urss", "diagnostic"]}, {"n": "IV", "t": "Boîte à outils", "d": "À garder ouvert pendant la partie.", "r": ["reflexes", "lexique"]}], "dur": {"bases": 6, "economie": 7, "armee": 8, "aviation": 6, "marine": 6, "allemagne": 10, "bataille": 9, "arsenal": 7, "production": 8, "escadres": 8, "chantiers": 8, "tactiques": 12, "pologne": 8, "france": 9, "urss": 10, "diagnostic": 5, "reflexes": 3, "lexique": 3}, "diag": [{"q": "Le ravitaillement de tes divisions d'attaque est-il jaune ou rouge ?", "k": "Ravitaillement", "fix": "Rapproche un dépôt, répare ou améliore les voies ferrées, ajoute des camions. Retire des divisions de l'axe : chaque division en trop affame les autres."}, {"q": "L'ennemi contrôle-t-il le ciel au-dessus de l'attaque ?", "k": "Ciel", "fix": "Chasseurs en supériorité aérienne sur cette région, puis CAS. Tant que la barre n'est pas verte, n'attaque pas."}, {"q": "Tes divisions ont-elles moins de 80 % d'organisation ?", "k": "Organisation", "fix": "Arrête l'attaque quelques jours pour la laisser remonter. Si elle ne remonte pas, c'est souvent un problème de ravitaillement ou d'équipement."}, {"q": "Attaques-tu à travers un fleuve, en montagne, en forêt ou en ville ?", "k": "Terrain", "fix": "Change d'axe si tu peux. Sinon : infanterie offensive avec beaucoup d'artillerie, génie, chasseurs alpins en montagne. Les chars y perdent leurs atouts."}, {"q": "Tes divisions sont-elles sous-équipées (barre d'équipement sous 90 %) ?", "k": "Équipement", "fix": "Onglet Logistique : repère l'équipement en déficit et ajoute des usines sur cette ligne. Suspends la création de nouvelles divisions en attendant."}, {"q": "Le combat est-il à moitié vide, ou tes divisions attendent-elles en réserve sans combattre ?", "k": "Largeur", "fix": "Attaque depuis plusieurs provinces adjacentes pour élargir le combat, et adapte la taille de tes divisions au terrain."}, {"q": "Ton bonus de planification était-il bas au lancement de l'attaque ?", "k": "Planification", "fix": "Arrête, laisse le plan se recharger quelques jours, puis relance tout d'un bloc. Ne change pas les divisions d'armée entre-temps."}], "diagOk": "Les fondamentaux sont bons : l'ennemi est simplement plus fort ici. Change de point d'effort : fixe ce secteur avec l'infanterie et perce ailleurs, là où il est plus faible.", "gloss": [["largeur de combat", "Combat Width · place qu'une division occupe dans un combat ; le terrain fixe le maximum."], ["bonus de planification", "Planning Bonus · bonus d'attaque accumulé par une division immobile qui a un plan."], ["supériorité aérienne", "Air Superiority · contrôle du ciel d'une région aérienne."], ["appui aérien rapproché", "Close Air Support (CAS) · avions d'attaque au sol."], ["bons MEFO", "MEFO Bills · dette de réarmement allemande, remboursée par annexions et pillage."], ["biens de consommation", "Consumer Goods · part des usines civiles absorbée par la population."], ["retranchement", "Entrenchment · bonus défensif d'une unité restée immobile."], ["fer de lance", "Spearhead · ordre d'attaque en profondeur pour les blindés."], ["pouvoir politique", "Political Power · monnaie des lois, conseillers et décisions."], ["soutien de guerre", "War Support · débloque les lois de guerre et les justifications."], ["organisation", "Organization · endurance d'une division ; à zéro, elle recule."], ["percée", "Breakthrough · réduit les dégâts subis en attaque."], ["escadre", "Air Wing (avions) ou Task Force (navires) · groupe affecté à une mission."], ["écrans", "Screens · destroyers et croiseurs légers qui protègent les gros navires."], ["OMI", "Organisation militaro‑industrielle (MIO) · bonus liés à une ligne de production."], ["maîtrise", "Mastery · expérience pratique d'une sous‑doctrine, gagnée au combat."], ["dépôt", "Supply Hub · point d'où partent les camions vers les divisions."], ["efficacité", "Production Efficiency · rendement d'une ligne, monte avec le temps."], ["force d'intervention", "Strike Force · escadre lourde qui attend au port et sort soutenir un combat repéré."], ["schnorchel", "Snorkel · module de sous-marin qui réduit sa visibilité (coques 1940 et suivantes)."]]};
+window.HOI = {"order": ["bases", "economie", "armee", "aviation", "marine", "allemagne", "bataille", "arsenal", "production", "escadres", "chantiers", "tactiques", "pologne", "france", "urss", "diagnostic", "reflexes", "lexique"], "titles": {"bases": "Premiers pas", "economie": "Économie & production", "armee": "Armée & combat", "aviation": "Aviation", "marine": "Marine", "allemagne": "Jouer l'Allemagne", "bataille": "Ordre de bataille", "arsenal": "Arsenal allemand", "production": "Plan de production", "escadres": "Kriegsmarine : escadres", "chantiers": "Kriegsmarine : conception", "tactiques": "Doctrine & manœuvres", "pologne": "Campagne de Pologne", "france": "Campagne de France", "urss": "Campagne URSS", "diagnostic": "Diagnostic d'offensive", "reflexes": "Fiches réflexes", "lexique": "Lexique FR/EN"}, "modules": [{"n": "I", "t": "Comprendre le jeu", "d": "Les mécanismes de base, un par un.", "r": ["bases", "economie", "armee", "aviation", "marine"]}, {"n": "II", "t": "Préparer l'Allemagne", "d": "1936‑1939 : économie, armée, production, marine.", "r": ["allemagne", "bataille", "arsenal", "production", "escadres", "chantiers"]}, {"n": "III", "t": "Mener la guerre", "d": "Doctrine, manœuvres et campagnes.", "r": ["tactiques", "pologne", "france", "urss", "diagnostic"]}, {"n": "IV", "t": "Boîte à outils", "d": "À garder ouvert pendant la partie.", "r": ["reflexes", "lexique"]}], "dur": {"bases": 6, "economie": 7, "armee": 8, "aviation": 6, "marine": 6, "allemagne": 10, "bataille": 9, "arsenal": 7, "production": 8, "escadres": 12, "chantiers": 12, "tactiques": 12, "pologne": 8, "france": 9, "urss": 10, "diagnostic": 5, "reflexes": 3, "lexique": 3}, "diag": [{"q": "Le ravitaillement de tes divisions d'attaque est-il jaune ou rouge ?", "k": "Ravitaillement", "fix": "Rapproche un dépôt, répare ou améliore les voies ferrées, ajoute des camions. Retire des divisions de l'axe : chaque division en trop affame les autres."}, {"q": "L'ennemi contrôle-t-il le ciel au-dessus de l'attaque ?", "k": "Ciel", "fix": "Chasseurs en supériorité aérienne sur cette région, puis CAS. Tant que la barre n'est pas verte, n'attaque pas."}, {"q": "Tes divisions ont-elles moins de 80 % d'organisation ?", "k": "Organisation", "fix": "Arrête l'attaque quelques jours pour la laisser remonter. Si elle ne remonte pas, c'est souvent un problème de ravitaillement ou d'équipement."}, {"q": "Attaques-tu à travers un fleuve, en montagne, en forêt ou en ville ?", "k": "Terrain", "fix": "Change d'axe si tu peux. Sinon : infanterie offensive avec beaucoup d'artillerie, génie, chasseurs alpins en montagne. Les chars y perdent leurs atouts."}, {"q": "Tes divisions sont-elles sous-équipées (barre d'équipement sous 90 %) ?", "k": "Équipement", "fix": "Onglet Logistique : repère l'équipement en déficit et ajoute des usines sur cette ligne. Suspends la création de nouvelles divisions en attendant."}, {"q": "Le combat est-il à moitié vide, ou tes divisions attendent-elles en réserve sans combattre ?", "k": "Largeur", "fix": "Attaque depuis plusieurs provinces adjacentes pour élargir le combat, et adapte la taille de tes divisions au terrain."}, {"q": "Ton bonus de planification était-il bas au lancement de l'attaque ?", "k": "Planification", "fix": "Arrête, laisse le plan se recharger quelques jours, puis relance tout d'un bloc. Ne change pas les divisions d'armée entre-temps."}], "diagOk": "Les fondamentaux sont bons : l'ennemi est simplement plus fort ici. Change de point d'effort : fixe ce secteur avec l'infanterie et perce ailleurs, là où il est plus faible.", "gloss": [["largeur de combat", "Combat Width · place qu'une division occupe dans un combat ; le terrain fixe le maximum."], ["bonus de planification", "Planning Bonus · bonus d'attaque accumulé par une division immobile qui a un plan."], ["supériorité aérienne", "Air Superiority · contrôle du ciel d'une région aérienne."], ["appui aérien rapproché", "Close Air Support (CAS) · avions d'attaque au sol."], ["bons MEFO", "MEFO Bills · dette de réarmement allemande, remboursée par annexions et pillage."], ["biens de consommation", "Consumer Goods · part des usines civiles absorbée par la population."], ["retranchement", "Entrenchment · bonus défensif d'une unité restée immobile."], ["fer de lance", "Spearhead · ordre d'attaque en profondeur pour les blindés."], ["pouvoir politique", "Political Power · monnaie des lois, conseillers et décisions."], ["soutien de guerre", "War Support · débloque les lois de guerre et les justifications."], ["organisation", "Organization · endurance d'une division ; à zéro, elle recule."], ["percée", "Breakthrough · réduit les dégâts subis en attaque."], ["escadre", "Air Wing (avions) ou Task Force (navires) · groupe affecté à une mission."], ["écrans", "Screens · destroyers et croiseurs légers qui protègent les gros navires."], ["OMI", "Organisation militaro‑industrielle (MIO) · bonus liés à une ligne de production."], ["maîtrise", "Mastery · expérience pratique d'une sous‑doctrine, gagnée au combat."], ["dépôt", "Supply Hub · point d'où partent les camions vers les divisions."], ["efficacité", "Production Efficiency · rendement d'une ligne, monte avec le temps."], ["force d'intervention", "Strike Force · escadre lourde qui attend au port et sort soutenir un combat repéré."], ["schnorchel", "Snorkel · module de sous-marin qui réduit sa visibilité (coques 1940 et suivantes)."]]};
 (function(){
   var D=window.HOI, ORDER=D.order, ROUTES=["accueil"].concat(ORDER);
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -1801,7 +1959,7 @@ window.HOI = {"order": ["bases", "economie", "armee", "aviation", "marine", "all
     if(!sec||sec.dataset.gl)return;sec.dataset.gl="1";
     var used={},walker=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
       var p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-      if(p.closest(".brief,h2,h3,h4,.table-scroll,svg,a,kbd,button,.gl,.tag,.crumb,.chip,.quiz,.stepbar,label,figcaption,.en,.diag"))return NodeFilter.FILTER_REJECT;
+      if(p.closest(".brief,.mono,h2,h3,h4,.table-scroll,svg,a,kbd,button,.gl,.tag,.crumb,.chip,.quiz,.stepbar,label,figcaption,.en,.diag"))return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT}});
     var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
     nodes.forEach(function(n){
